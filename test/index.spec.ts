@@ -38,4 +38,22 @@ describe('Hello World user worker', () => {
 			expect(await response.text()).toMatch(/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/);
 		});
 	});
+
+	describe('request for unknown route', () => {
+		it('responds with 404 Not Found (unit style)', async () => {
+			const request = new Request<unknown, IncomingRequestCfProperties>('http://example.com/unknown');
+			const ctx = createExecutionContext();
+			const response = await worker.fetch(request, env, ctx);
+			await waitOnExecutionContext(ctx);
+			expect(response.status).toBe(404);
+			expect(await response.text()).toBe('Not Found');
+		});
+
+		it('responds with 404 Not Found (integration style)', async () => {
+			const request = new Request('http://example.com/unknown');
+			const response = await SELF.fetch(request);
+			expect(response.status).toBe(404);
+			expect(await response.text()).toBe('Not Found');
+		});
+	});
 });

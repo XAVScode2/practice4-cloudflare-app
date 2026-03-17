@@ -7,5 +7,10 @@ export default defineWorkersConfig({
 				wrangler: { configPath: './wrangler.jsonc' },
 			},
 		},
+		coverage: {
+			provider: 'istanbul',
+			reporter: ['text', 'html', 'lcov'],
+			exclude: ['test/**'],
+		},
 	},
 });
